@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ahmed Raza | Full-Stack Portfolio + Complete Admin Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0c12;
+            color: #eef2ff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 45px 45px;
+            z-index: -2;
+        }
+        .gradient-orb {
+            position: fixed;
+            width: 70vw;
+            height: 70vw;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.12), rgba(0,0,0,0));
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            animation: floatOrb 15s infinite alternate;
+        }
+        .orb1 { top: -20%; left: -20%; }
+        .orb2 { bottom: -20%; right: -20%; background: radial-gradient(circle, rgba(168, 85, 247, 0.1), rgba(0,0,0,0)); animation-duration: 22s; }
+        @keyframes floatOrb {
+            0% { transform: translate(0,0) scale(1); opacity: 0.5; }
+            100% { transform: translate(6%, 8%) scale(1.2); opacity: 0.9; }
+        }
+        .navbar {
+            backdrop-filter: blur(18px);
+            background: rgba(10, 14, 23, 0.8);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 1.9rem; font-weight: 800; background: linear-gradient(135deg, #38bdf8, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; font-weight: 500; color: #cbd5e6; transition: 0.2s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #38bdf8, #a855f7); transition: 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .admin-icon { background: rgba(56, 189, 248, 0.15); backdrop-filter: blur(8px); padding: 6px 18px; border-radius: 40px; cursor: pointer; border: 1px solid rgba(56, 189, 248, 0.6); transition: 0.2s; }
+        .admin-icon:hover { background: #38bdf830; border-color: #38bdf8; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 30px; }
+        .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 100px 0 50px; gap: 40px; }
+        .hero-left h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.2; }
+        .highlight { background: linear-gradient(120deg, #38bdf8, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero-badge { background: #1e293b; display: inline-block; padding: 6px 18px; border-radius: 60px; font-size: 0.8rem; margin: 20px 0; border-left: 3px solid #38bdf8; }
+        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+        .btn-primary, .btn-outline { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 60px; font-weight: 600; text-decoration: none; transition: 0.3s; }
+        .btn-primary { background: linear-gradient(95deg, #38bdf8, #a855f7); color: white; box-shadow: 0 8px 20px rgba(56,189,248,0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(168,85,247,0.4); }
+        .btn-outline { border: 1.5px solid #38bdf8; color: #90e0ff; background: rgba(0,0,0,0.3); }
+        .profile-frame { width: 270px; height: 270px; border-radius: 38% 62% 44% 56%; background: linear-gradient(135deg, #38bdf8, #a855f7); padding: 5px; animation: morph 12s infinite alternate; }
+        .profile-img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+        @keyframes morph { 0% { border-radius: 38% 62% 44% 56%; } 100% { border-radius: 62% 38% 56% 44%; } }
+        section { padding: 70px 0; border-bottom: 1px solid rgba(56, 189, 248, 0.1); }
+        .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 40px; display: inline-block; border-bottom: 3px solid #38bdf8; padding-bottom: 8px; }
+        .grid-10 { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 30px; }
+        .card {
+            background: rgba(18, 22, 35, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 26px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            position: relative;
+        }
+        .card:hover { transform: translateY(-8px) scale(1.01); border-color: #38bdf8; box-shadow: 0 20px 35px -12px rgba(56,189,248,0.3); }
+        .card-img-top { width: 100%; height: 160px; object-fit: cover; border-radius: 20px; margin-bottom: 18px; cursor: pointer; transition: 0.2s; }
+        .card-img-top:hover { opacity: 0.8; }
+        .skill-icon { font-size: 2.5rem; margin-bottom: 12px; color: #38bdf8; }
+        .contact-card { background: rgba(18, 22, 35, 0.7); backdrop-filter: blur(12px); border-radius: 38px; padding: 40px; display: flex; flex-wrap: wrap; gap: 40px; }
+        input, textarea { background: #0f1222; border: 1px solid #2d3748; color: white; padding: 12px; border-radius: 40px; width: 100%; margin: 8px 0; }
+        footer { background: #03060b; text-align: center; padding: 35px; }
+        .admin-toolbar {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #0b0f17cc;
+            backdrop-filter: blur(12px);
+            padding: 8px 18px;
+            border-radius: 60px;
+            display: flex;
+            gap: 12px;
+            z-index: 999;
+            border: 1px solid #38bdf8;
+        }
+        .admin-toolbar button { background: #38bdf8; border: none; padding: 5px 14px; border-radius: 40px; font-weight: 600; cursor: pointer; }
+        .edit-mode .editable-text, .edit-mode .editable-img { cursor: pointer; outline: 1px dashed #38bdf8; border-radius: 8px; padding: 2px 4px; transition: 0.1s; }
+        .edit-mode .editable-text:hover, .edit-mode .editable-img:hover { background: rgba(56,189,248,0.2); }
+        .admin-modal-content {
+            background: #0f131e;
+            max-width: 950px;
+            width: 95%;
+            border-radius: 48px;
+            padding: 2rem;
+            border: 1px solid #38bdf8;
+            margin: 40px auto;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        @media (max-width: 780px) { .hero-left h1 { font-size: 2rem; } .navbar { flex-direction: column; gap: 12px; } }
+    </style>
+</head>
+<body>
+<div class="cyber-grid"></div>
+<div class="gradient-orb orb1"></div>
+<div class="gradient-orb orb2"></div>
+
+<div class="navbar">
+    <div class="logo editable-text" data-field="logo">Ahmed<span style="color:#38bdf8;">Raza</span>_dev</div>
+    <div class="nav-links">
+        <a href="#home">_home</a><a href="#experience">_exp</a><a href="#skillsDetailed">_skills</a><a href="#services">_services</a>
+        <a href="#projects">_work</a><a href="#testimonials">_reviews</a><a href="#achievements">_milestones</a>
+        <a href="#tools">_tools</a><a href="#blog">_blog</a><a href="#contact">_contact</a>
+    </div>
+    <div class="admin-icon" id="openAdminBtn"><i class="fas fa-terminal"></i> admin</div>
+</div>
+
+<main class="container">
+    <div id="home" class="hero" data-aos="fade-up">
+        <div class="hero-left">
+            <h1 class="editable-text" data-field="heroTitle"><span class="highlight">IT Instructor</span> & Full-Stack Freelancer</h1>
+            <div class="hero-badge"><i class="fas fa-globe"></i> 5+ years · 120+ projects · Global Clients</div>
+            <p class="editable-text" data-field="heroDesc">I build high‑impact digital solutions, teach cutting‑edge tech, and empower differently‑abled individuals through inclusive design.</p>
+            <div class="btn-group"><a href="#contact" class="btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a><a href="#" id="downloadResume" class="btn-outline"><i class="fas fa-download"></i> Resume</a></div>
+        </div>
+        <div class="profile-frame editable-img" data-img-id="profile"><img class="profile-img" id="profileAvatar" src="https://randomuser.me/api/portraits/men/62.jpg" alt="Ahmed Raza"></div>
+    </div>
+
+    <section id="experience" data-aos="fade-up"><h2 class="section-title editable-text" data-field="expTitle">// Professional Journey (10 Roles)</h2><div id="experienceContainer" class="grid-10"></div></section>
+    <section id="skillsDetailed" data-aos="fade-up"><h2 class="section-title editable-text" data-field="skillsTitle">// Expertise Vault (15+ Skills)</h2><div id="skillsDetailedContainer" class="grid-10"></div></section>
+    <section id="services" data-aos="fade-up"><h2 class="section-title editable-text" data-field="servicesTitle">// What I Deliver (10 Services)</h2><div id="servicesContainer" class="grid-10"></div></section>
+    <section id="projects" data-aos="fade-up"><h2 class="section-title editable-text" data-field="projectsTitle">// Featured Work (10 Projects)</h2><div id="projectsContainer" class="grid-10"></div></section>
+    <section id="testimonials" data-aos="fade-up"><h2 class="section-title editable-text" data-field="testimonialsTitle">// Client Stories (10 Reviews)</h2><div id="testimonialsContainer" class="grid-10"></div></section>
+    <section id="achievements" data-aos="fade-up"><h2 class="section-title editable-text" data-field="achievementsTitle">// Milestones & Awards (10 Achievements)</h2><div id="achievementsContainer" class="grid-10"></div></section>
+    <section id="tools" data-aos="fade-up"><h2 class="section-title editable-text" data-field="toolsTitle">// Dev Toolchain (10 Essential Tools)</h2><div id="toolsContainer" class="grid-10"></div></section>
+    <section id="blog" data-aos="fade-up"><h2 class="section-title editable-text" data-field="blogTitle">// Insights & Articles</h2><div id="blogGridContainer" class="grid-10"></div></section>
+    <section id="languages" data-aos="fade-up"><h2 class="section-title editable-text" data-field="langTitle">// Languages & Soft Skills (10 Strengths)</h2><div id="languagesContainer" class="grid-10"></div></section>
+
+    <section id="contact" data-aos="fade-up"><h2 class="section-title editable-text" data-field="contactTitle">// Let's Create Together</h2>
+        <div class="contact-card">
+            <div><p class="editable-text" data-field="phone"><i class="fas fa-phone"></i> 0317-0330598 / 0347-5435700</p><p class="editable-text" data-field="email"><i class="fas fa-envelope"></i> officerinlicit@gmail.com</p><p class="editable-text" data-field="address"><i class="fas fa-map-pin"></i> H.P.T road Sangri mera, Muzaffarabad</p><div style="margin-top:20px; display:flex; gap:20px;"><i class="fab fa-github fa-2x" style="color:#38bdf8;"></i><i class="fab fa-linkedin fa-2x" style="color:#38bdf8;"></i><i class="fab fa-upwork fa-2x" style="color:#38bdf8;"></i></div></div>
+            <div style="flex:1"><h3>Send a direct inquiry</h3>
+                <form action="https://formsubmit.co/officerinlicit@gmail.com" method="POST" id="contactForm">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://ahmedraza.dev/thankyou">
+                    <input type="text" name="name" placeholder="Full name" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <textarea name="message" rows="3" placeholder="Project details" required></textarea>
+                    <button type="submit" style="background:#38bdf8; border:none; padding:12px; border-radius:60px; font-weight:bold; width:100%; cursor:pointer;">Send →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+<footer><p class="editable-text" data-field="footer">© 2026 Ahmed Raza — inclusive developer · freelance architect · code for change</p></footer>
+
+<!-- Admin Modal with Full CRUD + Image Editing -->
+<div id="adminModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); backdrop-filter:blur(12px); z-index:2000; overflow-y:auto;">
+    <div class="admin-modal-content">
+        <h2 style="color:#38bdf8; margin-bottom:20px;">Full Admin Control Panel</h2>
+        <div><input type="text" id="adminUser" placeholder="username" style="width:200px;"><input type="password" id="adminPass" placeholder="password" style="width:200px; margin-left:10px;"><button id="adminLoginBtn" style="background:#38bdf8; margin-left:10px;">Login</button><span id="loginMsg" style="margin-left:15px;"></span></div>
+        <div id="adminControls" style="display:none; margin-top:25px;">
+            <div style="display:flex; gap:15px; flex-wrap:wrap; margin-bottom:20px;">
+                <button id="toggleEditModeBtn" style="background:#38bdf8; border:none; padding:8px 16px; border-radius:40px;">✏️ Toggle Edit Mode (Click any text/image to edit)</button>
+                <button id="addGlobalItemBtn" style="background:#a855f7; border:none; padding:8px 16px; border-radius:40px;">➕ Add New Card (Choose Section)</button>
+            </div>
+            <div id="sectionManagers"></div>
+            <button id="closeAdminModal" style="margin-top:20px; background:#334155; border:none; padding:8px 20px; border-radius:40px;">Close Panel</button>
+        </div>
+    </div>
+</div>
+
+<div id="adminToolbar" class="admin-toolbar" style="display:none;"><span><i class="fas fa-code"></i> dev@ahamed</span><button id="quickEditBtn">✎ Edit Mode</button><button id="fullAdminBtn">Full Panel</button><button id="logoutBtn">Logout</button></div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: false, mirror: false });
+
+    // ------------------- DATA MODELS (all stored in localStorage) -------------------
+    let sectionData = {
+        experience: [],
+        skillsDetailed: [],
+        services: [],
+        projects: [],
+        testimonials: [],
+        achievements: [],
+        tools: [],
+        languages: []
+    };
+    let blogPosts = [];
+
+    // Default initial data (full 10 items each with images)
+    function initDefaultData() {
+        sectionData.experience = [
+            { title:"Computer Instructor", org:"MK Computer Institute", period:"2 Years", desc:"Taught MS Office, Graphic Design, Web Dev, Programming to 150+ students.", img:"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=160&fit=crop" },
+            { title:"Freelance Developer", org:"Fiverr & Upwork", period:"3+ Years", desc:"120+ international projects, 100% job success.", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" },
+            { title:"IT Instructor", org:"Nobel Foundation", period:"1+ Year", desc:"Inclusive training for blind, deaf & physically disabled.", img:"https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400&h=160&fit=crop" },
+            { title:"Freelance Mentor", org:"Self-Employed", period:"2 Years", desc:"Guided 50+ beginners to freelancing.", img:"https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=160&fit=crop" },
+            { title:"Web Dev Consultant", org:"Remote Agencies", period:"1 Year", desc:"Built 20+ responsive websites.", img:"https://images.unsplash.com/photo-1547658719-da2b51169166?w=400&h=160&fit=crop" },
+            { title:"Graphic Design Trainer", org:"SkillUp Institute", period:"8 Months", desc:"Workshops on Adobe Suite.", img:"https://images.unsplash.com/photo-1626785774573-4b799315345d?w=400&h=160&fit=crop" },
+            { title:"Video Editor", org:"Creative Studio", period:"1.5 Years", desc:"Motion graphics for YouTube.", img:"https://images.unsplash.com/photo-1536240474400-28c3fc82b5f0?w=400&h=160&fit=crop" },
+            { title:"Accessibility Advocate", org:"Inclusive Tech", period:"2 Years", desc:"Accessible digital resources.", img:"https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=160&fit=crop" },
+            { title:"Lead Instructor", org:"TechBridge", period:"10 Months", desc:"Full-stack curriculum.", img:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=160&fit=crop" },
+            { title:"Digital Marketing Specialist", org:"Freelance", period:"1 Year", desc:"SEO, social media strategy.", img:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=160&fit=crop" }
+        ];
+        sectionData.skillsDetailed = [
+            { name:"Microsoft Office Suite", desc:"Advanced Excel, PPT, Word", icon:"fas fa-file-excel", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" },
+            { name:"Data Entry", desc:"High-speed typing, CRM", icon:"fas fa-database", img:"https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=400&h=160&fit=crop" },
+            { name:"Web Development", desc:"React, Node, MongoDB", icon:"fas fa-laptop-code", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" },
+            { name:"Graphic Designing", desc:"Photoshop, Illustrator", icon:"fas fa-palette", img:"https://images.unsplash.com/photo-1626785774573-4b799315345d?w=400&h=160&fit=crop" },
+            { name:"Video Editing", desc:"Premiere Pro, DaVinci", icon:"fas fa-video", img:"https://images.unsplash.com/photo-1536240474400-28c3fc82b5f0?w=400&h=160&fit=crop" },
+            { name:"Programming", desc:"JavaScript, Python, C++", icon:"fas fa-code", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" },
+            { name:"Freelancing Expert", desc:"Profile optimization", icon:"fas fa-chart-line", img:"https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=160&fit=crop" },
+            { name:"Digital Marketing", desc:"SEO, social media", icon:"fas fa-chart-simple", img:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=160&fit=crop" },
+            { name:"Teaching", desc:"Curriculum design", icon:"fas fa-chalkboard-user", img:"https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&h=160&fit=crop" },
+            { name:"AI (Basic)", desc:"Prompt engineering", icon:"fas fa-microchip", img:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=160&fit=crop" },
+            { name:"B2B Lead Gen", desc:"LinkedIn outreach", icon:"fas fa-building", img:"https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=160&fit=crop" },
+            { name:"Shopify", desc:"Store setup", icon:"fab fa-shopify", img:"https://images.unsplash.com/photo-1556741533-6e6a3bd8e0d8?w=400&h=160&fit=crop" },
+            { name:"Forex Trading", desc:"Market analysis", icon:"fas fa-chart-line", img:"https://images.unsplash.com/photo-1611974789855-9c56a4a81c6d?w=400&h=160&fit=crop" },
+            { name:"Sign Language", desc:"PSL certified", icon:"fas fa-hands", img:"https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=160&fit=crop" }
+        ];
+        sectionData.services = [
+            { name:"IT Training", desc:"Customized training", icon:"fas fa-chalkboard-user", img:"https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&h=160&fit=crop" },
+            { name:"Full-Stack Dev", desc:"React, Node, MongoDB", icon:"fas fa-laptop-code", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" },
+            { name:"Graphic Design", desc:"Brand identity", icon:"fas fa-paintbrush", img:"https://images.unsplash.com/photo-1626785774573-4b799315345d?w=400&h=160&fit=crop" },
+            { name:"Video Editing", desc:"Premiere Pro", icon:"fas fa-video", img:"https://images.unsplash.com/photo-1536240474400-28c3fc82b5f0?w=400&h=160&fit=crop" },
+            { name:"Freelance Mentorship", desc:"1:1 coaching", icon:"fas fa-chart-line", img:"https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=160&fit=crop" },
+            { name:"SEO & Marketing", desc:"On-page SEO", icon:"fas fa-chart-simple", img:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=160&fit=crop" },
+            { name:"Shopify Dev", desc:"Custom themes", icon:"fab fa-shopify", img:"https://images.unsplash.com/photo-1556741533-6e6a3bd8e0d8?w=400&h=160&fit=crop" },
+            { name:"B2B Lead Gen", desc:"LinkedIn campaigns", icon:"fas fa-building", img:"https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=160&fit=crop" },
+            { name:"AI Integration", desc:"ChatGPT automation", icon:"fas fa-microchip", img:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=160&fit=crop" },
+            { name:"Inclusive Audits", desc:"WCAG compliance", icon:"fas fa-universal-access", img:"https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=160&fit=crop" }
+        ];
+        sectionData.projects = [
+            { title:"AI E‑Learning Platform", desc:"MERN + OpenAI API", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=180&fit=crop" },
+            { title:"Creative Design System", desc:"UI kit + components", img:"https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=400&h=180&fit=crop" },
+            { title:"Accessible Video Editor", desc:"Screen reader support", img:"https://images.unsplash.com/photo-1536240474400-28c3fc82b5f0?w=400&h=180&fit=crop" },
+            { title:"Inclusive Portfolio CMS", desc:"React + Sanity", img:"https://images.unsplash.com/photo-1522199710521-72d69614c702?w=400&h=180&fit=crop" },
+            { title:"Freelance Academy LMS", desc:"Course platform", img:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=180&fit=crop" },
+            { title:"Corporate Branding Suite", desc:"Logos, brochures", img:"https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=400&h=180&fit=crop" },
+            { title:"Real‑time Chat App", desc:"Socket.io", img:"https://images.unsplash.com/photo-1556155092-490a1ba16284?w=400&h=180&fit=crop" },
+            { title:"Shopify Store", desc:"High conversion", img:"https://images.unsplash.com/photo-1556742049-0cfed2f0b3b0?w=400&h=180&fit=crop" },
+            { title:"Motion Graphics Reel", desc:"Explainer videos", img:"https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=400&h=180&fit=crop" },
+            { title:"Accessible Bootcamp", desc:"Sign language integration", img:"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=180&fit=crop" }
+        ];
+        sectionData.testimonials = [
+            { name:"Sarah, NGO Director", text:"Ahmed transformed our platform.", img:"https://randomuser.me/api/portraits/women/68.jpg" },
+            { name:"Mark, Upwork", text:"Best freelancer ever.", img:"https://randomuser.me/api/portraits/men/32.jpg" },
+            { name:"Nobel Foundation", text:"Inclusive training is revolutionary.", img:"https://randomuser.me/api/portraits/men/45.jpg" },
+            { name:"James, Startup", text:"Exceptional quality.", img:"https://randomuser.me/api/portraits/men/22.jpg" },
+            { name:"Lina, Freelancer", text:"Mentorship changed my career.", img:"https://randomuser.me/api/portraits/women/44.jpg" },
+            { name:"TechBridge", text:"Most dedicated instructor.", img:"https://randomuser.me/api/portraits/men/89.jpg" },
+            { name:"Creative Agency", text:"Top-tier creativity.", img:"https://randomuser.me/api/portraits/women/33.jpg" },
+            { name:"Course Creator", text:"Beautiful LMS platform.", img:"https://randomuser.me/api/portraits/men/75.jpg" },
+            { name:"Disability Advocate", text:"True inclusion.", img:"https://randomuser.me/api/portraits/women/90.jpg" },
+            { name:"Global Client", text:"Will hire again.", img:"https://randomuser.me/api/portraits/men/52.jpg" }
+        ];
+        sectionData.achievements = [
+            { title:"Top Rated", desc:"Fiverr & Upwork", icon:"fas fa-trophy", img:"https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=400&h=160&fit=crop" },
+            { title:"Certified Educator", desc:"Sign Language", img:"https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=160&fit=crop" },
+            { title:"500+ Students", desc:"Worldwide", img:"https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&h=160&fit=crop" },
+            { title:"Best Instructor Award", desc:"2023", img:"https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=400&h=160&fit=crop" },
+            { title:"Global Freelance Award", desc:"2024", img:"https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&h=160&fit=crop" },
+            { title:"Accessibility Champion", desc:"Nobel Foundation", img:"https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=160&fit=crop" },
+            { title:"100% Satisfaction", desc:"120+ projects", img:"https://images.unsplash.com/photo-1552581234-26160f608093?w=400&h=160&fit=crop" },
+            { title:"Published Author", desc:"Digital Future", img:"https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=160&fit=crop" },
+            { title:"Open Source Contributor", desc:"React library", img:"https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=400&h=160&fit=crop" },
+            { title:"Featured Speaker", desc:"Webinar", img:"https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=400&h=160&fit=crop" }
+        ];
+        sectionData.tools = [
+            { name:"VS Code", desc:"Code editor", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" },
+            { name:"Git/GitHub", desc:"Version control", img:"https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=400&h=160&fit=crop" },
+            { name:"Figma", desc:"UI/UX", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" },
+            { name:"Adobe Suite", desc:"Creative Cloud", img:"https://images.unsplash.com/photo-1626785774573-4b799315345d?w=400&h=160&fit=crop" },
+            { name:"MongoDB", desc:"NoSQL", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" },
+            { name:"Node.js", desc:"Backend", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" },
+            { name:"React", desc:"Frontend", img:"https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=400&h=160&fit=crop" },
+            { name:"Tailwind", desc:"CSS", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" },
+            { name:"Shopify", desc:"E‑commerce", img:"https://images.unsplash.com/photo-1556741533-6e6a3bd8e0d8?w=400&h=160&fit=crop" },
+            { name:"DaVinci Resolve", desc:"Video", img:"https://images.unsplash.com/photo-1536240474400-28c3fc82b5f0?w=400&h=160&fit=crop" }
+        ];
+        sectionData.languages = [
+            { name:"English", desc:"C1", img:"https://images.unsplash.com/photo-1526726538690-5cbf956ae2fd?w=400&h=160&fit=crop" },
+            { name:"Urdu", desc:"Native", img:"https://images.unsplash.com/photo-1523895665936-7bfe172b757d?w=400&h=160&fit=crop" },
+            { name:"Sign Language", desc:"Certified", img:"https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=160&fit=crop" },
+            { name:"Empathy", desc:"Inclusive", img:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&h=160&fit=crop" },
+            { name:"Adaptability", desc:"Fast learner", img:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&h=160&fit=crop" },
+            { name:"Communication", desc:"Clear", img:"https://images.unsplash.com/photo-1516383740770-fbcc5ccbece0?w=400&h=160&fit=crop" },
+            { name:"Problem Solving", desc:"Analytical", img:"https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&h=160&fit=crop" },
+            { name:"Leadership", desc:"Mentored 50+", img:"https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=160&fit=crop" },
+            { name:"Time Management", desc:"On-time", img:"https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=400&h=160&fit=crop" },
+            { name:"Creativity", desc:"Innovation", img:"https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=400&h=160&fit=crop" }
+        ];
+        blogPosts = [
+            { id:1, title:"Zero to Top-Rated", content:"Practical roadmap.", date:"May 12, 2026", img:"https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=160&fit=crop" },
+            { id:2, title:"Teaching Blind Students", content:"Screen readers.", date:"June 2, 2026", img:"https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=160&fit=crop" }
+        ];
+    }
+
+    function loadAllData() {
+        for(let key of Object.keys(sectionData)) {
+            let saved = localStorage.getItem(`section_${key}`);
+            if(saved) sectionData[key] = JSON.parse(saved);
+        }
+        let savedBlogs = localStorage.getItem("blogs_data");
+        if(savedBlogs) blogPosts = JSON.parse(savedBlogs);
+        if(!localStorage.getItem("section_experience")) initDefaultData();
+        renderAllSections();
+    }
+    function saveSection(sectionName) { localStorage.setItem(`section_${sectionName}`, JSON.stringify(sectionData[sectionName])); }
+    function saveBlogs() { localStorage.setItem("blogs_data", JSON.stringify(blogPosts)); renderBlogs(); }
+    function renderAllSections() {
+        renderExperiences(); renderSkillsDetailed(); renderServices(); renderProjects(); renderTestimonials(); renderAchievements(); renderTools(); renderLanguages(); renderBlogs();
+        if(isLoggedIn && document.getElementById("adminControls").style.display === "block") buildSectionManagers();
+        attachImageEditEvents(); // make images editable after render
+    }
+
+    // Helper to attach edit events on images (for inline editing)
+    function attachImageEditEvents() {
+        document.querySelectorAll('.card-img-top, .profile-img').forEach(img => {
+            img.classList.add('editable-img');
+            img.setAttribute('data-img-type', 'card');
+        });
+    }
+
+    // Render functions with editable classes
+    function renderExperiences() { const c=document.getElementById("experienceContainer"); if(c) c.innerHTML=sectionData.experience.map(e=>`<div class="card"><img class="card-img-top" src="${e.img}" alt="exp"><i class="fas fa-briefcase" style="font-size:2rem; color:#38bdf8;"></i><h3 class="editable-text">${escapeHtml(e.title)}</h3><div style="color:#a855f7;">${escapeHtml(e.org)} · ${e.period}</div><p class="editable-text">${escapeHtml(e.desc)}</p></div>`).join(''); }
+    function renderSkillsDetailed() { const c=document.getElementById("skillsDetailedContainer"); if(c) c.innerHTML=sectionData.skillsDetailed.map(s=>`<div class="card"><img class="card-img-top" src="${s.img}" alt="skill"><i class="${s.icon} skill-icon"></i><h3 class="editable-text">${escapeHtml(s.name)}</h3><p class="editable-text">${escapeHtml(s.desc)}</p></div>`).join(''); }
+    function renderServices() { const c=document.getElementById("servicesContainer"); if(c) c.innerHTML=sectionData.services.map(s=>`<div class="card"><img class="card-img-top" src="${s.img}" alt="service"><i class="${s.icon || 'fas fa-cog'} skill-icon"></i><h3 class="editable-text">${escapeHtml(s.name)}</h3><p class="editable-text">${escapeHtml(s.desc)}</p></div>`).join(''); }
+    function renderProjects() { const c=document.getElementById("projectsContainer"); if(c) c.innerHTML=sectionData.projects.map(p=>`<div class="card"><img class="card-img-top" src="${p.img}" alt="project"><h3 class="editable-text">${escapeHtml(p.title)}</h3><p class="editable-text">${escapeHtml(p.desc)}</p></div>`).join(''); }
+    function renderTestimonials() { const c=document.getElementById("testimonialsContainer"); if(c) c.innerHTML=sectionData.testimonials.map(t=>`<div class="card"><img class="card-img-top" src="${t.img}" style="border-radius:50%; width:80px; height:80px; object-fit:cover;"><i class="fas fa-star" style="color:#fbbf24;"></i><i class="fas fa-star" style="color:#fbbf24;"></i><i class="fas fa-star" style="color:#fbbf24;"></i><i class="fas fa-star" style="color:#fbbf24;"></i><i class="fas fa-star" style="color:#fbbf24;"></i><p class="editable-text">"${escapeHtml(t.text)}"</p><div class="editable-text" style="color:#38bdf8;">— ${escapeHtml(t.name)}</div></div>`).join(''); }
+    function renderAchievements() { const c=document.getElementById("achievementsContainer"); if(c) c.innerHTML=sectionData.achievements.map(a=>`<div class="card"><img class="card-img-top" src="${a.img}" alt="achievement"><i class="${a.icon || 'fas fa-award'} fa-2x" style="color:#ffb347;"></i><h3 class="editable-text">${escapeHtml(a.title)}</h3><p class="editable-text">${escapeHtml(a.desc)}</p></div>`).join(''); }
+    function renderTools() { const c=document.getElementById("toolsContainer"); if(c) c.innerHTML=sectionData.tools.map(t=>`<div class="card"><img class="card-img-top" src="${t.img}" alt="tool"><h3 class="editable-text">${escapeHtml(t.name)}</h3><p class="editable-text">${escapeHtml(t.desc)}</p></div>`).join(''); }
+    function renderLanguages() { const c=document.getElementById("languagesContainer"); if(c) c.innerHTML=sectionData.languages.map(l=>`<div class="card"><img class="card-img-top" src="${l.img}" alt="lang"><h3 class="editable-text">${escapeHtml(l.name)}</h3><p class="editable-text">${escapeHtml(l.desc)}</p></div>`).join(''); }
+    function renderBlogs() { const c=document.getElementById("blogGridContainer"); if(c) c.innerHTML=blogPosts.map(p=>`<div class="card"><img class="card-img-top" src="${p.img}" alt="blog"><h3 class="editable-text">📌 ${escapeHtml(p.title)}</h3><div style="color:#38bdf8;">${p.date}</div><p class="editable-text">${escapeHtml(p.content)}</p><button class="delete-blog" data-id="${p.id}" style="background:transparent; border:1px solid #f87171; border-radius:40px; padding:4px 12px; margin-top:12px; cursor:pointer;">delete</button></div>`).join(''); document.querySelectorAll('.delete-blog').forEach(btn=>btn.addEventListener('click',()=>{blogPosts=blogPosts.filter(p=>p.id!=btn.dataset.id); saveBlogs();})); }
+
+    function escapeHtml(str){return String(str).replace(/[&<>]/g,function(m){if(m==='&')return'&amp;';if(m==='<')return'&lt;';if(m==='>')return'&gt;';return m;});}
+
+    // Admin panel UI for managing sections (full CRUD)
+    function buildSectionManagers() {
+        const container = document.getElementById("sectionManagers");
+        if(!container) return;
+        let html = `<h3 style="margin:20px 0 10px;">Manage All Sections (Add/Delete Items)</h3>`;
+        for(let sec of Object.keys(sectionData)) {
+            html += `<div style="border-top:1px solid #2d3748; margin-top:20px; padding-top:15px;"><h4 style="color:#38bdf8;">${sec.toUpperCase()} (${sectionData[sec].length} items)</h4><div id="manager_${sec}" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;"></div><button onclick="addItemToSection('${sec}')" style="background:#a855f7; border:none; padding:4px 12px; border-radius:40px;">+ Add New ${sec.slice(0,-1)}</button></div>`;
+        }
+        html += `<h3 style="margin-top:30px;">Blog Posts</h3><div id="manager_blog"></div><button onclick="addBlogPost()" style="background:#a855f7; border:none; padding:4px 12px; border-radius:40px;">+ Add Blog Post</button>`;
+        container.innerHTML = html;
+        for(let sec of Object.keys(sectionData)) {
+            const div = document.getElementById(`manager_${sec}`);
+            if(div) div.innerHTML = sectionData[sec].map((item, idx) => `<span style="background:#1e293b; padding:4px 12px; border-radius:40px;">${escapeHtml(item.title || item.name || item.text?.slice(0,20))} <i class="fas fa-edit" style="color:#38bdf8; margin-left:8px; cursor:pointer;" onclick="editItem('${sec}',${idx})"></i> <i class="fas fa-trash" style="color:#f87171; margin-left:4px; cursor:pointer;" onclick="deleteItem('${sec}',${idx})"></i></span>`).join('');
+        }
+        const blogDiv = document.getElementById("manager_blog");
+        if(blogDiv) blogDiv.innerHTML = blogPosts.map((p,idx)=>`<span style="background:#1e293b; padding:4px 12px; border-radius:40px;">${escapeHtml(p.title)} <i class="fas fa-edit" style="color:#38bdf8; margin-left:8px; cursor:pointer;" onclick="editBlog(${p.id})"></i> <i class="fas fa-trash" style="color:#f87171; margin-left:4px; cursor:pointer;" onclick="deleteBlog(${p.id})"></i></span>`).join('');
+    }
+
+    // Edit item function (inline prompt for all fields)
+    window.editItem = function(sec, idx) {
+        let item = sectionData[sec][idx];
+        let newTitle = prompt("Edit title/name:", item.title || item.name || item.text);
+        if(newTitle !== null) {
+            if(item.title) item.title = newTitle;
+            else if(item.name) item.name = newTitle;
+            else if(item.text) item.text = newTitle;
+        }
+        let newDesc = prompt("Edit description:", item.desc || item.text || (item.desc? item.desc : ""));
+        if(newDesc !== null) { if(item.desc) item.desc = newDesc; else if(item.text) item.text = newDesc; }
+        let newImg = prompt("Edit image URL:", item.img);
+        if(newImg !== null) item.img = newImg;
+        if(item.org) { let newOrg = prompt("Edit organization:", item.org); if(newOrg !== null) item.org = newOrg; }
+        if(item.period) { let newPeriod = prompt("Edit period:", item.period); if(newPeriod !== null) item.period = newPeriod; }
+        saveSection(sec);
+        renderAllSections();
+        if(isLoggedIn) buildSectionManagers();
+    };
+    window.editBlog = function(id) {
+        let post = blogPosts.find(p=>p.id==id);
+        if(post) {
+            let newTitle = prompt("Edit blog title:", post.title);
+            if(newTitle !== null) post.title = newTitle;
+            let newContent = prompt("Edit blog content:", post.content);
+            if(newContent !== null) post.content = newContent;
+            let newImg = prompt("Edit blog image URL:", post.img);
+            if(newImg !== null) post.img = newImg;
+            saveBlogs();
+            renderAllSections();
+            if(isLoggedIn) buildSectionManagers();
+        }
+    };
+    window.addItemToSection = function(sec) {
+        let newItem = { title:"New Item", desc:"Description", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" };
+        if(sec === 'skillsDetailed') newItem = { name:"New Skill", desc:"Description", icon:"fas fa-code", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" };
+        if(sec === 'testimonials') newItem = { name:"Client Name", text:"Review text", img:"https://randomuser.me/api/portraits/men/1.jpg" };
+        if(sec === 'achievements') newItem = { title:"Achievement", desc:"Desc", icon:"fas fa-award", img:"https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=400&h=160&fit=crop" };
+        if(sec === 'tools' || sec === 'languages') newItem = { name:"Item", desc:"Desc", img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=160&fit=crop" };
+        sectionData[sec].push(newItem);
+        saveSection(sec);
+        renderAllSections();
+        if(isLoggedIn) buildSectionManagers();
+    };
+    window.deleteItem = function(sec, idx) { sectionData[sec].splice(idx,1); saveSection(sec); renderAllSections(); if(isLoggedIn) buildSectionManagers(); };
+    window.deleteBlog = function(id) { blogPosts = blogPosts.filter(p=>p.id!=id); saveBlogs(); if(isLoggedIn) buildSectionManagers(); };
+    window.addBlogPost = function() {
+        let newPost = { id:Date.now(), title:"New Blog", content:"Content here", date:new Date().toLocaleDateString(), img:"https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=160&fit=crop" };
+        blogPosts.push(newPost); saveBlogs(); if(isLoggedIn) buildSectionManagers();
+    };
+
+    // Admin auth
+    let isLoggedIn=false, editMode=false;
+    const modal=document.getElementById("adminModal"), toolbar=document.getElementById("adminToolbar");
+    const openAdminBtn=document.getElementById("openAdminBtn"), adminLoginBtn=document.getElementById("adminLoginBtn"), closeAdminModal=document.getElementById("closeAdminModal"), logoutBtn=document.getElementById("logoutBtn"), quickEditBtn=document.getElementById("quickEditBtn"), fullAdminBtn=document.getElementById("fullAdminBtn"), toggleEditModeBtn=document.getElementById("toggleEditModeBtn"), addGlobalItemBtn=document.getElementById("addGlobalItemBtn");
+    function showModal(){modal.style.display="flex"; document.getElementById("adminControls").style.display="none"; document.getElementById("loginMsg").innerHTML="";}
+    function closeModalFunc(){modal.style.display="none";}
+    adminLoginBtn.onclick=()=>{const u=document.getElementById("adminUser").value,p=document.getElementById("adminPass").value; if(u==="ahamed" && p==="ahamed"){isLoggedIn=true;localStorage.setItem("admin_auth","true");document.getElementById("adminControls").style.display="block";document.getElementById("loginMsg").innerHTML="✅ Access granted";toolbar.style.display="flex";buildSectionManagers();} else document.getElementById("loginMsg").innerHTML="❌ Invalid (ahamed/ahamed)";};
+    openAdminBtn.onclick=showModal; closeAdminModal.onclick=closeModalFunc; logoutBtn.onclick=()=>{isLoggedIn=false;editMode=false;localStorage.removeItem("admin_auth");toolbar.style.display="none";document.body.classList.remove("edit-mode");closeModalFunc();alert("Logged out.");};
+    fullAdminBtn.onclick=()=>{if(isLoggedIn){showModal();document.getElementById("adminControls").style.display="block";buildSectionManagers();} else alert("Login first");};
+    addGlobalItemBtn.onclick=()=>{if(isLoggedIn){let sec=prompt("Enter section name (experience, skillsDetailed, services, projects, testimonials, achievements, tools, languages):"); if(sec && sectionData[sec]) addItemToSection(sec); else alert("Invalid section");}};
+    if(localStorage.getItem("admin_auth")==="true"){isLoggedIn=true;toolbar.style.display="flex";}
+    function toggleEdit(){
+        if(!isLoggedIn){alert("Login as admin");return;}
+        editMode=!editMode;
+        if(editMode){
+            document.body.classList.add("edit-mode");
+            quickEditBtn.innerHTML="✓ Edit ON";
+            if(toggleEditModeBtn) toggleEditModeBtn.innerHTML="Edit Mode ON (click any text/image)";
+        } else {
+            document.body.classList.remove("edit-mode");
+            quickEditBtn.innerHTML="✎ Edit Mode";
+            if(toggleEditModeBtn) toggleEditModeBtn.innerHTML="Edit Mode OFF";
+        }
+    }
+    quickEditBtn.onclick=toggleEdit; if(toggleEditModeBtn) toggleEditModeBtn.onclick=toggleEdit;
+    
+    // Inline editing for text and images when edit mode is on
+    document.body.addEventListener("click", (e) => {
+        if(!editMode || !isLoggedIn) return;
+        // Text editing
+        let textTarget = e.target.closest('.editable-text');
+        if(textTarget && !e.target.closest('#adminModal')) {
+            let newVal = prompt("Edit text:", textTarget.innerText);
+            if(newVal !== null) {
+                textTarget.innerText = newVal;
+                let field = textTarget.getAttribute("data-field");
+                if(field) localStorage.setItem(`field_${field}`, newVal);
+                // Also try to update underlying data if it's a card field (optional)
+            }
+            e.preventDefault();
+            return;
+        }
+        // Image editing
+        let imgTarget = e.target.closest('.editable-img') || (e.target.tagName === 'IMG' && e.target.closest('.card, .profile-frame'));
+        if(imgTarget && imgTarget.tagName === 'IMG') {
+            let newUrl = prompt("Enter new image URL:", imgTarget.src);
+            if(newUrl && newUrl.trim()) {
+                imgTarget.src = newUrl;
+                // If it's profile image, save separately
+                if(imgTarget.id === 'profileAvatar') {
+                    localStorage.setItem("profile_img", newUrl);
+                } else {
+                    // For card images, we need to find which card and update data
+                    // This is more complex; but we can reload after edit? Or provide full admin panel for image changes.
+                    // For simplicity, we alert that full image editing is available in admin panel.
+                    alert("Image updated visually. To save permanently, use Admin Panel > Manage Sections > Edit Item to update the image URL.");
+                }
+            }
+            e.preventDefault();
+        }
+    });
+
+    const savedImg=localStorage.getItem("profile_img"); if(savedImg) document.getElementById("profileAvatar").src=savedImg;
+    document.querySelectorAll(".editable-text[data-field]").forEach(el=>{let saved=localStorage.getItem(`field_${el.getAttribute("data-field")}`); if(saved) el.innerText=saved;});
+    loadAllData();
+    document.getElementById("downloadResume")?.addEventListener("click",(e)=>{e.preventDefault(); alert("📄 Contact via email for detailed PDF.");});
+    window.addEventListener("scroll",()=>{let cur=""; document.querySelectorAll("section, #home").forEach(sec=>{if(window.scrollY+100>=sec.offsetTop) cur=sec.id;}); document.querySelectorAll(".nav-links a").forEach(link=>{link.classList.remove("active"); if(link.getAttribute("href")===`#${cur}`) link.classList.add("active");});});
+</script>
+</body>
+</html>
